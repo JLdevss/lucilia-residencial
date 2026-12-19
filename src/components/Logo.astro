@@ -8,10 +8,14 @@
     stroke-linecap="round"
     aria-hidden="true"
   >
-    {Array.from({ length: 25 }, (_, i) => (
-      <path transform={'rotate(' + (i * 7.5 - 90) + ' 30 30)'} d={i % 2 ? 'M30 14 V6' : 'M30 14 V1'} />
-    ))}
-    <path d="M17 30a13 13 0 1 1 26 0" />
+    <g class="horizonte">
+      <g class="sol">
+        {Array.from({ length: 25 }, (_, i) => (
+          <path transform={'rotate(' + (i * 7.5 - 90) + ' 30 30)'} d={i % 2 ? 'M30 14 V6' : 'M30 14 V1'} />
+        ))}
+        <path d="M17 30a13 13 0 1 1 26 0" />
+      </g>
+    </g>
     <path d="M1 35Q10 31 20 35T40 35T59 35M6 41Q13 38 21 41T40 41T54 41M15 46q5 0 10 2t19-1" />
   </svg>
   <div>

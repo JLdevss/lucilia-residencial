@@ -615,12 +615,15 @@ blockquote {
   height: 2px;
   background: currentColor;
 }
-.question:not([open]) summary span:before {
+.question summary span:before {
   content: '';
   position: absolute;
   inset: 0;
   transform: rotate(90deg);
   background: currentColor;
+}
+.question[open] summary span:before {
+  transform: rotate(0);
 }
 .help .link svg:first-child {
   width: 21px;

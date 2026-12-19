@@ -9,6 +9,7 @@ import Banner from '../components/Banner.astro';
 import Localizacao from '../components/Localizacao.astro';
 import Reserva from '../components/Reserva.astro';
 import Rodape from '../components/Rodape.astro';
+import '../styles/movimento.css';
 ---
 
 <Base>
@@ -24,3 +25,28 @@ import Rodape from '../components/Rodape.astro';
   </main>
   <Rodape />
 </Base>
+
+<script>
+  // Só anima conteúdo que chega pela borda inferior. Saltos pelo menu e
+  // restauração de rolagem mantêm a leitura imediata.
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const entrada = new IntersectionObserver(
+      (registros) => {
+        for (const { target, isIntersecting, boundingClientRect } of registros) {
+          if (!isIntersecting) continue;
+          entrada.unobserve(target);
+          if (boundingClientRect.top < innerHeight * 0.65 || target.matches(':focus-within')) continue;
+          target.classList.add('revelar');
+          target.addEventListener('animationend', () => target.classList.remove('revelar'), { once: true });
+        }
+      },
+      { rootMargin: '0px 0px 16px' },
+    );
+
+    document
+      .querySelectorAll(
+        '.about .pair, .intro, main .top, .trio article, .mosaic a, .quote, .spot, .wideSea .wrap, .stops > div, .reach, .frame, .helpCols > div',
+      )
+      .forEach((elemento) => entrada.observe(elemento));
+  }
+</script>

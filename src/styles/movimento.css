@@ -1,0 +1,214 @@
+/* As linhas preservam a composição da capa com ou sem movimento. */
+.headline h1 > span,
+.headline h1 > span > * {
+  display: block;
+}
+
+@keyframes amanhecer {
+  from {
+    transform: translateY(60%);
+  }
+}
+@keyframes aproximar {
+  from {
+    transform: scale(1.055);
+  }
+}
+@keyframes horizonte {
+  from {
+    transform: scaleX(0.04);
+    opacity: 0;
+  }
+}
+@keyframes linha {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+@keyframes aparecer {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+@keyframes revelar-foto {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* O movimento da foto não interfere no enquadramento definido na imagem. */
+  .cena.mar {
+    animation: aproximar 2.4s var(--ease-out);
+  }
+  .topo .horizonte {
+    clip-path: inset(-1px -1px 39%) view-box;
+  }
+  .topo .sol {
+    animation: amanhecer 900ms var(--ease-out) 100ms backwards;
+  }
+  .topo .home,
+  .topo nav,
+  .topo .res,
+  .topo .menu,
+  .where,
+  .headline p,
+  .headline .link,
+  .switch,
+  .r-bar > :is(.r-undated, .r-party, .r-price) {
+    animation: aparecer 600ms var(--ease-out) backwards;
+  }
+  .topo nav {
+    animation-delay: 60ms;
+  }
+  @media (max-width: 1000px) {
+    .topo nav {
+      animation: none;
+    }
+  }
+  .topo .res,
+  .topo .menu,
+  .where {
+    animation-delay: 120ms;
+  }
+
+  /* Revela o título sobre a linha de base, com espaço para acentos e itálico. */
+  .headline h1 > span {
+    clip-path: inset(-0.22em -0.17em -0.13em);
+  }
+  .headline h1 > span > * {
+    animation: linha 800ms var(--ease-out) 180ms backwards;
+  }
+  .headline h1 > span:nth-child(2) > * {
+    animation-delay: 260ms;
+  }
+  .headline h1 > span:nth-child(3) > * {
+    animation-delay: 340ms;
+  }
+  .headline p {
+    animation-delay: 420ms;
+  }
+  .headline .link {
+    animation-delay: 500ms;
+  }
+  .switch {
+    animation-delay: 560ms;
+  }
+
+  .topo {
+    border-bottom-color: transparent;
+  }
+  .hero .r-bar {
+    border-top-color: transparent;
+  }
+  .topo::after,
+  .r-bar::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: #fff5;
+    pointer-events: none;
+    transform-origin: left center;
+    animation: horizonte 900ms var(--ease-out) 100ms backwards;
+  }
+  .topo::after {
+    bottom: -1px;
+  }
+  .r-bar::before {
+    top: -1px;
+    background: #fff6;
+    animation-delay: 420ms;
+  }
+  .r-bar > .r-undated {
+    animation-delay: 540ms;
+  }
+  .r-bar > .r-party {
+    animation-delay: 610ms;
+  }
+  .r-bar > .r-price {
+    animation-delay: 680ms;
+  }
+  .hero :is(.topo, .switch, .r-bar, .headline):focus-within > *,
+  .revelar:focus-within {
+    animation-delay: 0s;
+    animation-duration: 0.01ms;
+  }
+
+  /* Cada grupo aparece somente ao entrar na tela pela primeira vez. */
+  .revelar {
+    animation: aparecer 600ms var(--ease-out) backwards;
+  }
+  .mosaic a.revelar,
+  .frame.revelar {
+    animation-name: revelar-foto;
+    animation-timing-function: var(--ease-drawer);
+  }
+  :is(.trio, .quotes, .stops, .mosaic, .beachGrid) > .revelar:nth-child(3n + 2),
+  .intro.revelar,
+  .questions.revelar {
+    animation-delay: 60ms;
+  }
+  :is(.trio, .quotes, .stops, .mosaic, .beachGrid) > .revelar:nth-child(3n) {
+    animation-delay: 120ms;
+  }
+
+  .question summary span::before {
+    transition: transform 200ms var(--ease-out);
+  }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .question {
+      interpolate-size: allow-keywords;
+    }
+    .question::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 200ms var(--ease-out),
+        opacity 200ms ease,
+        content-visibility 200ms allow-discrete;
+    }
+    .question[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
+  #reserva-painel[open] {
+    transition:
+      transform 350ms var(--ease-drawer),
+      opacity 200ms ease;
+  }
+  @starting-style {
+    #reserva-painel[open] {
+      transform: translateX(15%);
+      opacity: 0;
+    }
+    @media (max-width: 600px) {
+      #reserva-painel[open] {
+        transform: translateY(15%);
+      }
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .r-price svg,
+    .r-apply svg {
+      transition: transform 200ms var(--ease-out);
+    }
+    .r-price:hover svg,
+    .r-apply:hover svg {
+      transform: translateX(12%);
+    }
+  }
+}

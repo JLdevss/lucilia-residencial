@@ -72,8 +72,8 @@ const perguntas = [
       </a>
     </div>
     <div class="questions">
-      {perguntas.map(([q, a], i) => (
-        <details class="question" open={i === 0}>
+      {perguntas.map(([q, a]) => (
+        <details class="question">
           <summary>
             {q}
             <span aria-hidden="true"></span>
