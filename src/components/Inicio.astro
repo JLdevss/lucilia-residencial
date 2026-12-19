@@ -16,7 +16,33 @@ const links = [
 ];
 ---
 
-<header class="hero" id="inicio">
+<header class="cabecalho">
+  <div class="wrap topo">
+    <a class="home" href="#inicio">
+      <Logo />
+      <span class="sr-only">, início</span>
+    </a>
+    <nav id="navegacao" aria-label="Principal">
+      {links.map(([id, nome]) => (
+        <a href={'#' + id}>{nome}</a>
+      ))}
+    </nav>
+    <a href={whatsappUrl} target="_blank" rel="noopener" class="res" aria-label="Reservar pelo WhatsApp">
+      <WhatsIcon /> Reservar
+    </a>
+    <button
+      type="button"
+      class="menu"
+      aria-controls="navegacao"
+      aria-expanded="false"
+      aria-label="Menu de navegação"
+    >
+      <Icon name="menu" size={27} />
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="inicio" aria-labelledby="titulo-inicio">
   <div class="paisagens" aria-hidden="true">
     <div class="cena mar ativa" data-descricao="Praia da Pinheira">
       <img
@@ -44,34 +70,11 @@ const links = [
       />
     </div>
   </div>
-  <div class="wrap topo">
-    <a class="home" href="#inicio">
-      <Logo />
-      <span class="sr-only">, início</span>
-    </a>
-    <nav id="navegacao" aria-label="Principal">
-      {links.map(([id, nome]) => (
-        <a href={'#' + id}>{nome}</a>
-      ))}
-    </nav>
-    <a href={whatsappUrl} target="_blank" rel="noopener" class="res" aria-label="Reservar pelo WhatsApp">
-      <WhatsIcon /> Reservar
-    </a>
-    <button
-      type="button"
-      class="menu"
-      aria-controls="navegacao"
-      aria-expanded="false"
-      aria-label="Menu de navegação"
-    >
-      <Icon name="menu" size={27} />
-    </button>
-  </div>
   <div class="wrap headline">
     <div class="where">
       <Icon name="pin" size={17} /> Palhoça, Santa Catarina
     </div>
-    <h1>
+    <h1 id="titulo-inicio">
       <span>
         <span>Sua pousada a</span>
       </span>
@@ -109,13 +112,22 @@ const links = [
     </div>
   </div>
   <Reserva hero />
-</header>
+</section>
 
 <script>
   import { animar } from '../scripts/animar';
   const inicio = document.querySelector<HTMLElement>('#inicio')!;
-  const nav = inicio.querySelector('nav')!;
-  const menu = inicio.querySelector<HTMLButtonElement>('.menu')!;
+  const cabecalho = document.querySelector<HTMLElement>('.cabecalho')!;
+  const nav = cabecalho.querySelector('nav')!;
+  const menu = cabecalho.querySelector<HTMLButtonElement>('.menu')!;
+
+  function atualizarCabecalho() {
+    cabecalho.classList.toggle('compacto', window.scrollY > 20);
+  }
+  atualizarCabecalho();
+  window.addEventListener('scroll', atualizarCabecalho, { passive: true });
+  window.addEventListener('pageshow', atualizarCabecalho);
+
   function abrirMenu(aberto: boolean) {
     nav.classList.toggle('aberto', aberto);
     menu.setAttribute('aria-expanded', String(aberto));
@@ -163,7 +175,7 @@ const links = [
     'touchstart',
     (e) => {
       toque =
-        e.touches.length === 1 && !(e.target as Element).closest('.topo,button,dialog,a,.bottom')
+        e.touches.length === 1 && !(e.target as Element).closest('button,dialog,a,.bottom')
           ? e.touches[0]
           : undefined;
     },

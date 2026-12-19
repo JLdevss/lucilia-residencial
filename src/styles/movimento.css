@@ -105,9 +105,6 @@
     animation-delay: 560ms;
   }
 
-  .topo {
-    border-bottom-color: transparent;
-  }
   .hero .r-bar {
     border-top-color: transparent;
   }
@@ -121,9 +118,6 @@
     pointer-events: none;
     transform-origin: left center;
     animation: horizonte 900ms var(--ease-out) 100ms backwards;
-  }
-  .topo::after {
-    bottom: -1px;
   }
   .r-bar::before {
     top: -1px;
@@ -139,7 +133,8 @@
   .r-bar > .r-price {
     animation-delay: 680ms;
   }
-  .hero :is(.topo, .switch, .r-bar, .headline):focus-within > *,
+  .topo:focus-within > *,
+  .hero :is(.switch, .r-bar, .headline):focus-within > *,
   .revelar:focus-within {
     animation-delay: 0s;
     animation-duration: 0.01ms;

@@ -36,21 +36,18 @@
 
   /* O menu se desdobra a partir do ícone, sem deslocar a capa. */
   @media (max-width: 1000px) {
-    .topo {
-      z-index: 2;
-    }
-    .hero::after {
+    .cabecalho::after {
       content: '';
-      position: absolute;
+      position: fixed;
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      z-index: 1;
+      z-index: -1;
       background: #042a32a3;
       backdrop-filter: blur(3px);
       transition: opacity 200ms ease;
     }
-    .hero:has(nav.aberto)::after {
+    .cabecalho:has(nav.aberto)::after {
       pointer-events: auto;
       opacity: 1;
     }
