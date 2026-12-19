@@ -1,0 +1,437 @@
+/* Faixa sobre a foto de abertura */
+.r-bar [hidden], #reserva [hidden] { display: none !important; }
+.r-bar button, #reserva button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.r-bar button { text-align: left; }
+.r-bar {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #fff6;
+  line-height: 1.2;
+}
+.r-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #fffcf4ea;
+  letter-spacing: .3px;
+  margin-bottom: 15px;
+}
+.r-stay, .r-date, .r-value, .r-length, .r-price { display: flex; align-items: center; }
+.r-down {
+  display: inline-block;
+  width: .54em;
+  height: .54em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin: -.28em .22em 0;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+.r-date .r-down, .r-value .r-down { margin-left: 12px; opacity: .95; }
+.r-value { gap: 19px; font: 400 38px/1 var(--s); letter-spacing: -1.2px; height: 49px; white-space: nowrap; }
+@media (min-width: 1461px) {
+  .r-family .r-value { font-size: 34px; }
+}
+.r-undated .r-value { width: 278px; justify-content: space-between; }
+.r-undated:not([hidden]) ~ .r-party { min-width: 200px; }
+.r-stay { gap: 39px; }
+.r-date { gap: 15px; }
+.r-date b {
+  font: 400 62px/.79 var(--s);
+  letter-spacing: -2px;
+  position: relative;
+  top: 4px;
+  min-width: 50px;
+}
+.r-date > span { font-size: 16px; line-height: 1.24; margin-top: -5px; font-weight: 500; }
+.r-date small { display: block; font-size: 14px; margin-top: 4px; color: #fbfaf0e8; font-weight: 400; }
+.r-length { gap: 16px; color: #fff2d8; margin-top: 30px; font: italic 23px/1 var(--s); white-space: nowrap; }
+.r-length::before, .r-length::after { content: ''; width: 46px; height: 1px; background: #ead7b699; }
+.r-price {
+  color: var(--ink);
+  text-shadow: none;
+  text-decoration: none;
+  background: var(--white);
+  padding: 0 36px;
+  height: 68px;
+  border-radius: 48px;
+  gap: 33px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.1px;
+}
+.r-duration { display: none; }
+.r-price svg { flex-shrink: 0; }
+.r-price:hover { background: #e6efe7; }
+.r-bar button:hover .r-label { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 700px) and (max-width: 1460px) {
+  .r-stay { gap: 2vw; }
+  .r-date { gap: .8vw; }
+  .r-date b { min-width: 0; font-size: clamp(40px, 4.25vw, 62px); }
+  .r-value { font-size: clamp(24px, 2.8vw, 38px); gap: 1vw; }
+  .r-family .r-value { font-size: clamp(21px, 2.45vw, 34px); }
+  .r-price { padding: 0 2vw; gap: 1.45vw; font-size: clamp(14px, 1.35vw, 17px); }
+  .r-length { gap: 1vw; font-size: 21px; }
+  .r-length::before, .r-length::after { width: 2.5vw; }
+  .r-undated .r-value { width: min(23vw,278px); }
+  .r-undated:not([hidden]) ~ .r-party { min-width: 0; }
+}
+@media (min-width: 700px) and (max-width: 1140px) {
+  .r-length { display: none; }
+  .r-date > span { font-size: 14px; }
+  .r-date .r-down, .r-value .r-down { margin-left: 4px; }
+  .r-price { height: 60px; }
+}
+@media (min-width: 700px) and (max-width: 880px) {
+  .r-date > span { font-size: 13px; }
+  .r-date .r-down { display: none; }
+  .r-price svg { width: 25px; }
+  .r-label { font-size: 13px; }
+}
+@media (max-width: 699px) {
+  .r-bar {
+    height: 225px;
+    display: grid;
+    grid-template-columns: 1fr max(29.6%, 110px);
+    align-content: start;
+    row-gap: 28px;
+    padding-top: 29px;
+  }
+  .r-bar:has(.r-undated:not([hidden])) { grid-template-columns: 1fr 33%; }
+  .r-undated:not([hidden]) ~ .r-party { min-width: 0; }
+  .r-label { font-size: 12px; margin-bottom: 12px; }
+  .r-date b { font-size: 38px; top: 2px; min-width: 0; letter-spacing: -1px; }
+  .r-date { gap: 7px; }
+  .r-date > span { font-size: 13px; margin-top: -2px; line-height: 1.1; }
+  .r-date small { font-size: 12px; margin-top: 3px; }
+  .r-date .r-down, .r-value .r-down { font-size: 13px; margin-left: 2px; }
+  .r-length { display: none; }
+  .r-stay { gap: 20px; }
+  .r-value { height: 32px; font-size: 22px; letter-spacing: -.45px; gap: 5px; }
+  .r-price {
+    grid-column: span 2;
+    justify-content: space-between;
+    padding: 0 27px;
+    height: 56px;
+    font-size: 15px;
+    gap: 4px;
+  }
+  .r-duration { display: inline; }
+  .r-price svg { width: 32px; }
+  .r-undated .r-value { width: 171px; }
+}
+@media (max-width: 519px) {
+  .r-stay { gap: 3.8vw; }
+  .r-date { gap: 1.45vw; }
+  .r-date b { font-size: min(38px,8.7vw); min-width: 9.8vw; }
+  .r-date > span { font-size: min(13px,3vw); }
+  .r-value { font-size: min(22px,5.1vw); }
+  .r-party .r-value { font-size: min(22px,4.8vw); }
+  .r-family .r-value { font-size: 4.15vw; }
+  .r-stay:has(.r-long) .r-down { display: none; }
+}
+@media (max-width: 414px) {
+  .r-date .r-down { display: none; }
+  .r-stay { gap: 3vw; }
+  .r-date b { min-width: 0; }
+}
+@media (max-width: 389px) {
+  .r-bar { grid-template-columns: 1fr auto; }
+  .r-date { flex-direction: column; align-items: start; gap: 10px; }
+  .r-date > span { display:flex; gap: 3px; }
+  .r-date small { margin-top: 0; font-size: inherit; }
+  .r-price { padding: 0 18px; font-size: 14px; }
+  .r-price svg { width: 22px; }
+  .r-undated .r-value { width: 90%; justify-content: start; }
+  .r-stay { gap: 4vw; }
+}
+
+/* Formulário e calendário compartilhado */
+#reserva {
+  position: relative;
+  padding: 115px 0 120px;
+  background: var(--sand);
+  color: var(--ink);
+  line-height: 1.3;
+  --line: #c5d2ca;
+  --edge: #d8dfd9;
+  --range: #deebe3;
+}
+#reservar { position: absolute; top: 0; }
+#reserva .top { gap: 80px; align-items: flex-end; margin-bottom: 51px; }
+#reserva .top p { font-size: 17px; margin: 0 0 8px; max-width: 495px; line-height: 1.6; }
+#reserva-titulo { max-width: 650px; text-wrap: balance; }
+#agenda {
+  padding: 53px 58px;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  background: var(--white);
+  border-radius: 22px;
+  box-shadow: 0 15px 55px #1231300f;
+  border: 1px solid #e6e7dc;
+}
+.r-cal { padding-right: 57px; }
+.r-options { padding-left: 57px; border-left: 1px solid var(--edge); }
+#reserva button:disabled { cursor: default; }
+.r-chosen, .r-chosen button, .r-month, .r-foot, .r-foot > span, .r-counter, .r-counter > div, .r-title,
+.r-type > div, .r-preview summary, .r-submit, .r-sheet-top, .r-range, .r-guests, .r-guests > span,
+.r-apply, .r-brand { display: flex; align-items: center; }
+.r-chosen { border: 1px solid var(--line); border-radius: 12px; padding: 18px 0; }
+#reserva .r-chosen button { width: 50%; gap: 16px; padding-left: 24px; font-size: 14px; color: #4b6664; text-align: left; }
+#reserva .r-chosen button + button { border-left: 1px solid var(--line); }
+.r-chosen svg { width: 23px; flex-shrink: 0; stroke-width: 1.5; }
+.r-chosen b { color: var(--ink); font-weight: 600; margin-top: 5px; display: block; font-size: 17px; }
+.r-chosen button[aria-pressed=true] svg { color: #845622; }
+.r-month { justify-content: space-between; margin: 36px 0 26px; font-size: 20px; font-weight: 600; }
+#reserva :is(.r-month button, .r-counter button, .r-close) {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b6cbc5;
+  border-radius: 50%;
+}
+.r-month button:first-child { transform: rotate(90deg); }
+.r-month button:last-child { transform: rotate(-90deg); }
+.r-week, .r-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); row-gap: 12px; font-size: 17px; }
+.r-week { margin-bottom: 12px; }
+.r-week b { color: #516d68; font-size: 14px; font-weight: 500; text-align: center; padding-bottom: 8px; }
+.r-days button { display: grid; place-items: center; }
+.r-days span { width: min(100%,45px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; }
+#reserva .r-adjacent { color: #4f6660; }
+#reserva .r-days button:disabled { color: #adbbb6; }
+#reserva .r-mid { background: var(--range); }
+#reserva .r-first { background: linear-gradient(90deg, transparent 50%,var(--range) 50%); }
+#reserva .r-last { background: linear-gradient(90deg,var(--range) 50%,transparent 50%); }
+.r-days [aria-pressed=true] span { background: var(--ink); color: white; }
+.r-days [aria-current=date] span { text-decoration: underline; text-underline-offset: 4px; }
+.r-foot { justify-content: space-between; margin-top: 31px; padding-top: 26px; border-top: 1px solid var(--edge); font-size: 14px; }
+.r-foot > span { gap: 10px; font-weight: 600; font-size: 16px; }
+.r-foot button { min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
+.r-title { font-weight: 600; gap: 11px; margin-bottom: 8px; font-size: 19px; }
+.r-counter { justify-content: space-between; font-size: 15px; padding: 6px 0; }
+.r-counter > div { gap: 12px; }
+#reserva .r-counter button { width: 32px; height: 32px; font-size: 19px; }
+#reserva :is(.r-month, .r-counter) button:disabled { opacity: .45; }
+.r-counter input {
+  appearance: textfield;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  width: 22px;
+  text-align: center;
+  padding: 0;
+}
+.r-counter input::-webkit-inner-spin-button, .r-counter input::-webkit-outer-spin-button { appearance: none; }
+.r-type { border: 0; margin: 20px 0 10px; padding: 0; min-width: 0; font-size: 15px; }
+.r-type legend { width: 100%; padding: 19px 0 0; border-top: 1px solid var(--edge); font-weight: 600; }
+.r-type > div { margin-top: 11px; justify-content: space-between; gap: 6px; }
+.r-type label { flex: 1; position: relative; }
+.r-type input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.r-type span { display: block; text-align: center; padding: 10px 0; border-radius: 24px; border: 1px solid var(--line); font-size: 14px; }
+.r-type input:checked + span { background: #e5eee8; border-color: var(--ink); font-weight: 600; }
+.r-type input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.r-input { display: block; font-size: 15px; margin-top: 17px; font-weight: 600; }
+.r-input small { font-weight: 400; font-size: 13px; }
+.r-input :is(input, textarea) {
+  display: block;
+  resize: vertical;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px 16px;
+  background: transparent;
+}
+.r-input ::placeholder { font-size: 14px; color: #596e69; opacity: 1; }
+#reserva .r-submit {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 24px;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 50px;
+  font-weight: 500;
+  justify-content: center;
+}
+.r-submit svg:first-child { width: 23px; }
+.r-preview summary { font-size: 13px; gap: 10px; justify-content: center; margin-top: 14px; cursor: pointer; min-height: 30px; }
+.r-preview summary::-webkit-details-marker { display: none; }
+.r-preview .r-down { font-size: 15px; }
+.r-preview[open] .r-down, .r-guests[aria-expanded=true] .r-down { transform: rotate(225deg); margin-top: 4px; }
+.r-preview pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 14px; line-height: 1.6; margin: 18px 0 0; }
+#reserva .r-error:not(:empty) { font-size: 15px; line-height: 1.4; margin: 16px 0 0; color: #9a3426; }
+@media (max-width: 1280px) {
+  #agenda { padding: 3vw; }
+  .r-cal { padding-right: 3vw; }
+  .r-options { padding-left: 3vw; }
+  #reserva .r-chosen button { padding-left: 12px; gap: 9px; }
+  .r-chosen b { font-size: 15px; }
+  .r-type span { font-size: 13px; }
+}
+@media (max-width: 960px) {
+  #reserva { padding: 76px 0; }
+  #reserva .top { display: block; margin-bottom: 30px; }
+  #reserva .top p { margin-top: 16px; font-size: 16px; max-width: none; }
+  #reserva > .wrap { max-width: 640px; }
+  #agenda { display: block; padding: 32px; }
+  .r-cal { padding: 0 0 28px; }
+  .r-options { padding: 26px 0 0; border-left: none; border-top: 1px solid var(--edge); }
+}
+@media (max-width: 600px) {
+  #reserva > .wrap { width: 92%; }
+  #reserva .top { padding: 0 2%; }
+  #agenda { padding: 24px 18px; border-radius: 16px; }
+  .r-chosen { padding: 15px 0; }
+  #reserva .r-chosen button { font-size: 12px; }
+  .r-chosen b { font-size: 14px; }
+  .r-chosen svg { width: 18px; }
+  .r-month { margin: 24px 0 17px; font-size: 17px; }
+  #reserva .r-month button { width: 34px; height: 34px; }
+  .r-days { row-gap: 8px; font-size: 15px; }
+  .r-days span { max-width: 37px; }
+  .r-week { margin-bottom: 8px; }
+  .r-week b { font-size: 12px; }
+  .r-foot { margin-top: 19px; padding-top: 19px; font-size: 13px; }
+  .r-foot > span { font-size: 14px; }
+  .r-counter { font-size: 13.5px; padding: 7px 0; }
+  .r-counter > div { gap: 9px; }
+  .r-type span { font-size: 12px; padding: 9px 0; }
+  #reserva .r-submit { min-height: 54px; font-size: 15px; }
+}
+@media (max-width: 389px) {
+  #agenda { padding-inline: 12px; }
+  .r-chosen svg { display: none; }
+  .r-type > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .r-counter > div { gap: 4px; }
+  .r-preview summary { font-size: 12px; gap: 4px; }
+}
+
+/* Painel da faixa de reserva */
+#reserva-painel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(545px,100%);
+  height: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  padding: 0;
+  margin: 0;
+  color: var(--ink);
+  background: var(--sand);
+  border: none;
+  box-shadow: -12px 0 62px #0b242a27;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#reserva-painel::backdrop { background: #04272d65; backdrop-filter: blur(2px); }
+html:has(#reserva-painel[open]) { overflow: hidden; }
+.r-sheet {
+  min-height: 100%;
+  padding: 34px 51px 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.r-sheet-top, .r-range, #reserva .r-guests { justify-content: space-between; }
+.r-brand { font: 500 32px/.95 var(--s); gap: 10px; letter-spacing: -1.4px; }
+.r-brand svg { margin-top: -6px; }
+#r-question { font: 400 49px/1.05 var(--s); letter-spacing: -1.7px; margin: 41px 0 16px; outline: none; }
+.r-range { font-size: 15px; padding-bottom: 21px; border-bottom: 1px solid #0e49373d; color: #516a61; }
+.r-range em { font: italic 400 28px/1 var(--s); color: var(--ink); letter-spacing: -.6px; }
+.r-sheet .r-month { margin: 23px 0 19px; font-size: 17px; }
+#reserva .r-sheet .r-month button { width: 34px; height: 34px; border: none; }
+.r-sheet .r-days { row-gap: 6px; font-size: 16px; }
+.r-sheet .r-days span { max-width: 39px; }
+.r-sheet .r-week { margin-bottom: 6px; }
+.r-sheet .r-week b { font-size: 13px; }
+#reserva .r-guests { margin: 23px 0 27px; padding: 20px 0; border-block: 1px solid #0e49373d; font-size: 16px; }
+.r-guests > span { gap: 18px; font-weight: 600; }
+#reserva .r-guests[aria-expanded=true] { margin-bottom: 0; }
+#r-guests-edit { padding-block: 16px; margin-bottom: 16px; }
+#reserva .r-apply {
+  padding: 0 22px 0 26px;
+  min-height: 58px;
+  justify-content: space-between;
+  color: #fffdf4;
+  background: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+#reserva .r-apply:disabled { background: #5a736d; }
+#reserva .r-info { text-align: center; font-size: 13px; color: #526760; margin: 15px 0 0; line-height: 1.5; }
+.r-etch {
+  width: 115%;
+  max-width: none;
+  height: 0;
+  flex: 1 0 0;
+  max-height: 195px;
+  align-self: center;
+  margin-top: auto;
+  object-fit: cover;
+  object-position: 50% 55%;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 600px) {
+  #reserva-painel { inset: auto 0 0; width: 100%; height: calc(100dvh - min(11dvh,99px)); border-radius: 22px 22px 0 0; }
+  .r-sheet { padding: 22px min(6.5vw,28px) max(12px,env(safe-area-inset-bottom)); }
+  .r-sheet-top { justify-content: center; }
+  .r-brand { display: none; }
+  #reserva .r-close { position: absolute; right: 25px; top: 20px; width: 34px; height: 34px; }
+  .r-close svg { width: 18px; }
+  .r-sheet-top::before { content: ''; height: 4px; width: 50px; border-radius: 5px; background: #d1d7cc; }
+  #r-question { font-size: min(9.4vw,39px); margin: 41px 0 14px; }
+  .r-range { font-size: 14px; padding-bottom: 15px; }
+  .r-range em { font-size: 25px; }
+  .r-sheet .r-month { margin: 15px 0; }
+  .r-sheet .r-days { row-gap: 4px; font-size: 15px; }
+  .r-sheet .r-days span { max-width: 36px; }
+  .r-sheet .r-week { margin-bottom: 4px; }
+  #reserva .r-guests { margin: 19px 0 23px; padding: 18px 0; font-size: 15px; }
+  #reserva .r-info { max-width: 300px; align-self: center; font-size: 12px; }
+  .r-etch { max-height: 120px; width: 108%; }
+}
+@media (max-height: 810px) {
+  .r-sheet { padding-block: 19px; }
+  #r-question { margin-top: 24px; margin-bottom: 12px; }
+  .r-range { padding-bottom: 12px; }
+  .r-sheet .r-month { margin: 8px 0; }
+  #reserva .r-guests { margin: 14px 0; padding-block: 13px; }
+  .r-sheet .r-days { row-gap: 3px; }
+  .r-sheet .r-days span { max-width: 35px; }
+  #reserva .r-info { margin-top: 9px; }
+}
+@media (hover: hover) {
+  #reserva :is(.r-days button[aria-pressed=false] span, .r-close, .r-month button, .r-counter button):hover:not(:disabled),
+  #reserva .r-type input:hover + span { background: #dce8dd; }
+  #reserva .r-days button:disabled span { background: none; }
+  #reserva :is(.r-submit, .r-apply):hover:not(:disabled) { background: #245e59; }
+}
+@media (max-height: 720px) and (max-width: 699px) {
+  .r-bar { height: 174px; padding-top: 18px; row-gap: 18px; }
+  .r-label { margin-bottom: 8px; }
+  .r-price { height: 50px; }
+}

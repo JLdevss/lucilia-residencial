@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+import { site, whatsappUrl } from '../data/site';
+import WhatsIcon from './WhatsIcon.astro';
+const perguntas = [
+  [
+    'Como consultar o valor das diárias?',
+    'Valores de diárias conforme o número de pessoas e o período. Escolha as datas e informe quantas pessoas vão se hospedar. A equipe confirma os valores pelo WhatsApp.',
+  ],
+  [
+    'Todos os apartamentos têm churrasqueira?',
+    'Os apartamentos de 2 e 3 quartos têm churrasqueira individual. Todas as unidades contam com cozinha equipada.',
+  ],
+  [
+    'Quais são as opções para duas pessoas?',
+    'Para duas pessoas, você pode escolher entre uma kitinete e um apartamento de 1 quarto.',
+  ],
+  ['A pousada abre fora do verão?', 'Sim. O Lucília Residencial recebe hóspedes durante o ano inteiro.'],
+  [
+    'O pedido pelo WhatsApp já garante a reserva?',
+    'O pedido é uma consulta. A equipe verifica o período, informa o valor e combina com você os próximos passos para confirmar a hospedagem.',
+  ],
+];
+---
+
+<section class="location" id="como-chegar">
+  <div class="wrap locCols">
+    <div class="reach">
+      <div class="kicker">{site.district}</div>
+      <h2>Como chegar</h2>
+      <div class="directions">
+        <Icon name="pin" size={26} />
+        <div>
+          <b>{site.street}</b>
+          <br />
+          {site.district}, {site.city} - {site.state}
+          <br />
+          CEP {site.postalCode}
+        </div>
+      </div>
+      <div class="directions">
+        <Icon name="car" size={26} />
+        <div>
+          <b>De carro</b>
+          <br />
+          Use o endereço completo no GPS. A pousada tem garagem coberta.
+        </div>
+      </div>
+      <a class="cta" href={site.mapsUrl} target="_blank" rel="noopener">
+        <Icon name="maps" size={21} /> Abrir no Google Maps <Icon name="up" size={18} />
+      </a>
+    </div>
+    <a class="frame" href={site.mapsUrl} target="_blank" rel="noopener">
+      <img
+        src="/images/pinheira.svg"
+        loading="lazy"
+        width="1080"
+        height="924"
+        alt="Localização do Lucília Residencial na Enseada da Pinheira. Abrir no Google Maps."
+      />
+      <div class="attribution">© colaboradores do OpenStreetMap</div>
+    </a>
+  </div>
+</section>
+<section id="duvidas" class="help">
+  <div class="wrap helpCols">
+    <div>
+      <h2>Dúvidas frequentes</h2>
+      <p>Prefere falar direto?</p>
+      <a class="link" href={whatsappUrl} target="_blank" rel="noopener">
+        <WhatsIcon /> WhatsApp {site.phoneDisplay} <Icon name="up" size={17} />
+      </a>
+    </div>
+    <div class="questions">
+      {perguntas.map(([q, a], i) => (
+        <details class="question" open={i === 0}>
+          <summary>
+            {q}
+            <span aria-hidden="true"></span>
+          </summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

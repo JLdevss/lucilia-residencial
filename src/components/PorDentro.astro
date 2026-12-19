@@ -1,161 +1,302 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import { site } from '../data/site';
 import quartoCasal from '../assets/interior/quarto-casal.jpg';
-import quartoGuardaRoupa from '../assets/interior/quarto-guarda-roupa.jpg';
-import quartoSolteiro from '../assets/interior/quarto-solteiro.jpg';
 import salaEstar from '../assets/interior/sala-estar.jpg';
 import salaJantar from '../assets/interior/sala-jantar.jpg';
-import cozinha from '../assets/interior/cozinha.jpg';
-import churrasqueira from '../assets/interior/churrasqueira.jpg';
 import entrada from '../assets/interior/entrada-churrasqueira.jpg';
+import cozinha from '../assets/interior/cozinha.jpg';
+import quartoGuardaRoupa from '../assets/interior/quarto-guarda-roupa.jpg';
+import quartoSolteiro from '../assets/interior/quarto-solteiro.jpg';
+import patio from '../assets/fotos/patio-hibiscos.jpg';
+import palmeira from '../assets/fotos/palmeira-patio.jpg';
+import escadas from '../assets/fotos/escadas-jardim.jpg';
+import estacionamento from '../assets/fotos/estacionamento-hibiscos.jpg';
+import suculentas from '../assets/fotos/muro-suculentas.jpg';
 
-// Fotos publicadas pela pousada no perfil do Google Maps
-const fotos = [
-  { src: quartoCasal, legenda: 'Quarto de casal com ar-condicionado', alt: 'Quarto com cama de casal, ar-condicionado e janela' },
-  { src: salaEstar, legenda: 'Sala de estar', alt: 'Sala com sofás e mesa de jantar' },
-  { src: cozinha, legenda: 'Cozinha equipada', alt: 'Cozinha com fogão, geladeira, micro-ondas e armários' },
-  { src: quartoGuardaRoupa, legenda: 'Quarto com guarda-roupa', alt: 'Quarto com cama, guarda-roupa de madeira e ar-condicionado' },
-  { src: salaJantar, legenda: 'Sala com mesa de jantar', alt: 'Sala com TV, mesa de jantar e sofás' },
-  { src: churrasqueira, legenda: 'Churrasqueira individual na entrada', alt: 'Entrada do apartamento com churrasqueira de alvenaria ao lado da porta' },
-  { src: quartoSolteiro, legenda: 'Quarto com camas de solteiro', alt: 'Quarto com camas de solteiro' },
-  { src: entrada, legenda: 'Área externa com pia e churrasqueira', alt: 'Entrada do apartamento com pia, bancada e churrasqueira' },
+const apartamentos = [
+  {
+    quartos: '1 quarto',
+    para: 'Para casal ou até 2 pessoas',
+    texto:
+      'Apartamento completo com cozinha equipada, ar‑condicionado e Wi-Fi. Também temos kitinetes para 2 pessoas.',
+    video: '/videos/apto-1-quarto.mp4',
+    capa: quartoCasal,
+    alt: 'Quarto de casal com cama azul ao lado da janela',
+  },
+  {
+    quartos: '2 quartos',
+    para: 'Para famílias',
+    texto: 'Apartamento completo com cozinha, ar‑condicionado, Wi-Fi e churrasqueira individual.',
+    video: '/videos/apto-2-quartos.mp4',
+    capa: salaEstar,
+    alt: 'Sala com sofás e mesa de jantar',
+  },
+  {
+    quartos: '3 quartos',
+    para: 'Para famílias grandes e grupos de amigos',
+    texto:
+      'O maior apartamento do residencial: espaço para todo mundo, cozinha completa e churrasqueira individual.',
+    video: '/videos/apto-3-quartos.mp4',
+    capa: salaJantar,
+    alt: 'Sala com TV, mesa de jantar e sofás',
+  },
 ];
+
+const filtros = ['Todas', 'Apartamentos', 'Área externa'];
+const fotos = [
+  { src: patio, categoria: 'Área externa', alt: 'Pátio com hibiscos floridos e os apartamentos ao fundo' },
+  { src: entrada, categoria: 'Apartamentos', alt: 'Entrada do apartamento com pia, bancada e churrasqueira' },
+  { src: palmeira, categoria: 'Área externa', alt: 'Palmeira e flores no pátio do residencial' },
+  { src: cozinha, categoria: 'Apartamentos', alt: 'Cozinha com fogão, geladeira, micro-ondas e armários' },
+  {
+    src: quartoGuardaRoupa,
+    categoria: 'Apartamentos',
+    alt: 'Quarto de casal com guarda-roupa de madeira e ar-condicionado',
+  },
+  { src: quartoSolteiro, categoria: 'Apartamentos', alt: 'Quarto com camas de solteiro' },
+  { src: escadas, categoria: 'Área externa', alt: 'Escadas externas e jardim com plantas tropicais' },
+  { src: estacionamento, categoria: 'Área externa', alt: 'Hibiscos floridos ao lado do estacionamento' },
+  { src: suculentas, categoria: 'Área externa', alt: 'Muro decorado com vasos de suculentas e placas de madeira' },
+];
+const galeria = await Promise.all(
+  fotos.map(async (foto) => ({
+    ...foto,
+    original: (await getImage({ src: foto.src, format: 'webp', quality: 85 })).src,
+  })),
+);
 ---
 
-<div class="dentro">
-  <div class="dentro__topo">
-    <h3 class="dentro__titulo">Por dentro dos apartamentos</h3>
-    <div class="dentro__nav">
-      <button type="button" class="dentro__btn" data-dir="-1" aria-label="Fotos anteriores">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-      </button>
-      <button type="button" class="dentro__btn" data-dir="1" aria-label="Próximas fotos">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
-      </button>
+<section class="ap" id="apartamentos" aria-labelledby="titulo-apartamentos">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2 id="titulo-apartamentos">Apartamentos para temporada</h2>
+        <p>
+          Aluguel por temporada com unidades completas: é só chegar com a mala. Escolha o apartamento ideal para
+          você, sua família ou seus amigos.
+        </p>
+      </div>
+      <a class="link" href="#reserva">
+        Consultar datas e valores
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M5 19 19 5M6 5h13v13" />
+        </svg>
+      </a>
+    </div>
+    <div class="trio">
+      {apartamentos.map((apto, i) => (
+        <article>
+          <a
+            class="ap-video"
+            href={apto.video}
+            data-quartos={apto.quartos}
+            aria-haspopup="dialog"
+            aria-label={`Ver vídeo do apartamento de ${apto.quartos}`}
+          >
+            <Image
+              src={apto.capa}
+              alt={apto.alt}
+              widths={[420, 640, 960, 1280]}
+              sizes="(max-width: 760px) 88vw, 28vw"
+            />
+            <span>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path fill="currentColor" stroke="none" d="M6 3v18l15-9Z" />
+              </svg>
+            </span>
+          </a>
+          <h3>
+            <a href="#reserva" data-apto={i + 1} aria-label={`${apto.quartos} – consultar datas e valores`}>
+              {apto.quartos}
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </a>
+          </h3>
+          <strong>{apto.para}</strong>
+          <p>{apto.texto}</p>
+        </article>
+      ))}
+    </div>
+    <div class="pricing">
+      <span>Valores de diárias conforme o número de pessoas e o período.</span>
+      <a class="link" href="#fotos" data-interior>
+        Por dentro dos apartamentos
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M2 12h19m-7-7 7 7-7 7" />
+        </svg>
+      </a>
     </div>
   </div>
-  <ul class="dentro__trilho" tabindex="0" aria-label="Fotos do interior dos apartamentos">
-    {
-      fotos.map((f) => (
-        <li class="dentro__item">
-          <figure>
-            <Image src={f.src} alt={f.alt} widths={[480, 720, 960]} sizes="(min-width: 960px) 30vw, (min-width: 600px) 45vw, 82vw" />
-            <figcaption>{f.legenda}</figcaption>
-          </figure>
-        </li>
-      ))
-    }
-  </ul>
-</div>
+</section>
+
+<section id="fotos" class="photos" aria-labelledby="titulo-fotos">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2 id="titulo-fotos">Fotos da pousada</h2>
+        <p>
+          Mais fotos e vídeos no nosso Instagram,{' '}
+          <a href={site.instagram} target="_blank" rel="noopener">
+            {site.instagramHandle}
+          </a>
+          .
+        </p>
+      </div>
+      <div class="segments" role="group" aria-label="Filtrar fotos" hidden>
+        {filtros.map((filtro, i) => (
+          <button
+            type="button"
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-controls="galeria"
+            data-filtro={filtro}
+          >
+            {filtro}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div id="galeria" class="mosaic" data-grupo="Todas">
+      {galeria.map((foto, i) => (
+        <a
+          href={foto.original}
+          data-categoria={foto.categoria}
+          aria-haspopup="dialog"
+          aria-label={`Ampliar foto: ${foto.alt}`}
+        >
+          <Image
+            src={foto.src}
+            alt={foto.alt}
+            widths={[320, 560, 800, 1100].filter((w) => w <= foto.src.width)}
+            sizes={`(max-width: 760px) ${i === 0 ? 88 : 44}vw, ${[0, 4, 5].includes(i) ? 34 : 22}vw`}
+          />
+          {i === 0 && (
+            <span class="expand">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+              </svg>
+            </span>
+          )}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<dialog class="visor" aria-labelledby="visor-legenda">
+  <button type="button" class="visor-fechar" aria-label="Fechar" autofocus>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path d="m5 5 14 14M5 19 19 5" />
+    </svg>
+  </button>
+  <button type="button" class="visor-ant" aria-label="Foto anterior">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path d="m15 5-7 7 7 7" />
+    </svg>
+  </button>
+  <figure>
+    <video controls playsinline muted preload="none" aria-labelledby="visor-legenda" hidden></video>
+    <figcaption id="visor-legenda" aria-live="polite" aria-atomic="true"></figcaption>
+  </figure>
+  <button type="button" class="visor-prox" aria-label="Próxima foto">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path d="m9 5 7 7-7 7" />
+    </svg>
+  </button>
+</dialog>
 
 <script>
-  document.querySelectorAll<HTMLElement>('.dentro').forEach((bloco) => {
-    const trilho = bloco.querySelector<HTMLUListElement>('.dentro__trilho')!;
-    const [ant, prox] = bloco.querySelectorAll<HTMLButtonElement>('.dentro__btn');
-    const atualizar = () => {
-      ant.disabled = trilho.scrollLeft <= 4;
-      prox.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4;
-    };
-    bloco.querySelectorAll<HTMLButtonElement>('.dentro__btn').forEach((b) =>
-      b.addEventListener('click', () => {
-        const item = trilho.querySelector<HTMLElement>('.dentro__item')!;
-        const passo = item.offsetWidth + parseFloat(getComputedStyle(trilho).columnGap || '0');
-        trilho.scrollBy({ left: passo * Number(b.dataset.dir), behavior: 'smooth' });
-      }),
-    );
-    trilho.addEventListener('scroll', atualizar, { passive: true });
-    window.addEventListener('resize', atualizar);
-    atualizar();
+  const galeria = document.querySelector<HTMLElement>('#galeria')!;
+  const fotos = Array.from(galeria.querySelectorAll<HTMLAnchorElement>('a'));
+  const filtros = document.querySelector<HTMLElement>('.photos .segments')!;
+  const botoes = filtros.querySelectorAll<HTMLButtonElement>('button');
+  const visor = document.querySelector<HTMLDialogElement>('dialog.visor')!;
+  const imagem = document.createElement('img');
+  const video = visor.querySelector('video')!;
+  const legenda = visor.querySelector('figcaption')!;
+  const anterior = visor.querySelector<HTMLButtonElement>('.visor-ant')!;
+  const proxima = visor.querySelector<HTMLButtonElement>('.visor-prox')!;
+  let visiveis = fotos;
+  let atual = 0;
+
+  function filtrar(grupo: string) {
+    galeria.dataset.grupo = grupo;
+    botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === grupo)));
+    fotos.forEach((f) => (f.hidden = grupo !== 'Todas' && f.dataset.categoria !== grupo));
+    visiveis = fotos.filter((f) => !f.hidden);
+  }
+  filtros.hidden = false;
+  botoes.forEach((b) => b.addEventListener('click', () => filtrar(b.dataset.filtro!)));
+  document.querySelector('[data-interior]')!.addEventListener('click', () => filtrar('Apartamentos'));
+
+  function mostrarFoto(indice: number) {
+    atual = (indice + visiveis.length) % visiveis.length;
+    const foto = visiveis[atual];
+    imagem.src = foto.href;
+    imagem.alt = foto.querySelector('img')!.alt;
+    legenda.textContent = `${atual + 1} de ${visiveis.length} · ${imagem.alt}`;
+  }
+
+  function abrir(link: HTMLAnchorElement, tipo: 'foto' | 'video') {
+    video.hidden = tipo === 'foto';
+    imagem.hidden = anterior.hidden = proxima.hidden = tipo === 'video';
+    if (tipo === 'foto') {
+      mostrarFoto(visiveis.indexOf(link));
+      video.before(imagem);
+    } else {
+      legenda.textContent = `Apartamento de ${link.dataset.quartos}`;
+      video.src = link.href;
+    }
+    link.focus({ preventScroll: true });
+    visor.showModal();
+    if (tipo === 'video')
+      video.play().catch(() => {
+        /* Reprodução manual pelos controles nativos. */
+      });
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('.ap-video, #galeria a').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      abrir(link, link.dataset.quartos ? 'video' : 'foto');
+    });
+  });
+
+  visor.querySelector('.visor-fechar')!.addEventListener('click', () => visor.close());
+  visor.addEventListener('click', (e) => {
+    if (e.target === visor) visor.close();
+  });
+  visor.addEventListener('close', () => {
+    if (!video.hidden) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    imagem.remove();
+    imagem.removeAttribute('src');
+  });
+  anterior.addEventListener('click', () => mostrarFoto(atual - 1));
+  proxima.addEventListener('click', () => mostrarFoto(atual + 1));
+  visor.addEventListener('keydown', (e) => {
+    if (imagem.hidden) return;
+    if (e.key === 'ArrowLeft') mostrarFoto(atual - 1);
+    if (e.key === 'ArrowRight') mostrarFoto(atual + 1);
+  });
+  let inicio: Touch | undefined;
+  imagem.addEventListener(
+    'touchstart',
+    (e) => {
+      inicio = e.touches.length === 1 ? e.touches[0] : undefined;
+    },
+    { passive: true },
+  );
+  imagem.addEventListener('touchend', (e) => {
+    if (!inicio) return;
+    const dx = e.changedTouches[0].clientX - inicio.clientX;
+    const dy = e.changedTouches[0].clientY - inicio.clientY;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) mostrarFoto(atual + (dx < 0 ? 1 : -1));
+    inicio = undefined;
   });
 </script>
-
-<style>
-  .dentro {
-    margin-top: clamp(3rem, 6vw, 4.5rem);
-  }
-  .dentro__topo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-  }
-  .dentro__titulo {
-    font-size: clamp(1.9rem, 4vw, 2.5rem);
-  }
-  .dentro__nav {
-    display: flex;
-    gap: 0.5rem;
-  }
-  .dentro__btn {
-    display: grid;
-    place-items: center;
-    width: 2.9rem;
-    height: 2.9rem;
-    border: 1.5px solid var(--sea);
-    border-radius: 50%;
-    background: #fff;
-    color: var(--sea);
-    cursor: pointer;
-    transition: background-color 0.15s, color 0.15s;
-  }
-  .dentro__btn:hover:not(:disabled) {
-    background: var(--sea);
-    color: #fff;
-  }
-  .dentro__btn:disabled {
-    opacity: 0.3;
-    cursor: default;
-  }
-  .dentro__btn svg {
-    width: 1.2rem;
-    height: 1.2rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .dentro__trilho {
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0.75rem;
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 82%;
-    gap: 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: var(--peach) transparent;
-  }
-  @media (min-width: 600px) {
-    .dentro__trilho {
-      grid-auto-columns: calc((100% - 1rem) / 2);
-    }
-  }
-  @media (min-width: 960px) {
-    .dentro__trilho {
-      grid-auto-columns: calc((100% - 2.5rem) / 3);
-      gap: 1.25rem;
-    }
-  }
-  .dentro__item {
-    scroll-snap-align: start;
-  }
-  .dentro__item figure {
-    margin: 0;
-  }
-  .dentro__item img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--radius-photo);
-  }
-  .dentro__item figcaption {
-    margin-top: 0.6rem;
-    font-weight: 700;
-    color: var(--sea);
-  }
-</style>

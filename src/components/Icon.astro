@@ -1,0 +1,111 @@
+---
+interface Props {
+  name:
+    | 'pin'
+    | 'air'
+    | 'wifi'
+    | 'car'
+    | 'kitchen'
+    | 'up'
+    | 'arrow'
+    | 'menu'
+    | 'cal'
+    | 'sun'
+    | 'hills'
+    | 'moon'
+    | 'maps'
+    | 'star';
+  size?: number;
+}
+const { name, size = 24 } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {name === 'pin' && (
+    <>
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.75" />
+    </>
+  )}
+  {name === 'air' && (
+    <>
+      <path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2 6l20 12M2 18 22 6M2 10l4-2-1-4M19 20l-1-4 4-2M5 20l1-4-4-2M19 4l-1 4 4 2" />
+    </>
+  )}
+  {name === 'wifi' && (
+    <>
+      <path d="M2 8q10-9 20 0M5 12q7-6.5 14 0M8 16q4-4 8 0M12 20h.1" />
+    </>
+  )}
+  {name === 'car' && (
+    <>
+      <path d="M3 18v-6l2-2 2-5h10l2 5 2 2v6H3ZM5 10h14M5 18v2M19 18v2M6 14h2M16 14h2" />
+    </>
+  )}
+  {name === 'kitchen' && (
+    <>
+      <path d="M4 2v5q0 4 3 4t3-4V2M7 2v20M19 22V2q-5 2-5 12h5" />
+    </>
+  )}
+  {name === 'up' && (
+    <>
+      <path d="M5 19 19 5M6 5h13v13" />
+    </>
+  )}
+  {name === 'arrow' && (
+    <>
+      <path d="M2 12h19m-7-7 7 7-7 7" />
+    </>
+  )}
+  {name === 'menu' && (
+    <>
+      <path d="M1 8h22M1 16h22" />
+    </>
+  )}
+  {name === 'cal' && (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="3" />
+      <path d="M3 10h18M7.5 3v4M16.5 3v4" />
+    </>
+  )}
+  {name === 'sun' && (
+    <>
+      <path d="M3 17h18M6 21h12M6 17a6 6 0 0 1 12 0M12 2v5m9 0-3 3M3 7l3 3m-5 3 2 1m20-1-2 1" />
+    </>
+  )}
+  {name === 'hills' && (
+    <>
+      <path d="m1 20 9-16 9 16H1Zm13-9 3-5 6 14h-4M6.5 10l3 1 2-1 2 1" />
+    </>
+  )}
+  {name === 'moon' && (
+    <>
+      <path d="M20.7 14a8.8 8.8 0 1 1-11-11A9 9 0 0 0 20.7 14Z" />
+      <path d="M18 3v5m-2.5-2.5h5" />
+    </>
+  )}
+  {name === 'maps' && (
+    <>
+      <path d="m3 21 7-9L3 3l18 9Z" transform="rotate(-45 12 12)" />
+    </>
+  )}
+  {name === 'star' && (
+    <>
+      <path
+        d="M12 1.5 15 8l7.5.9-5.4 5.2 1.4 7.4-6.5-3.7-6.5 3.7 1.4-7.4L1.5 9 9 8Z"
+        fill="currentColor"
+        stroke="none"
+      />
+    </>
+  )}
+</svg>

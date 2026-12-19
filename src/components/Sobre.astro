@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { Image } from 'astro:assets';
+import fachada from '../assets/fotos/fachada-hibiscos.jpg';
+import patio from '../assets/fotos/area-descanso.jpg';
+---
+
+<section class="wrap about">
+  <div class="pair">
+    <Image
+      src={fachada}
+      widths={[480, 720, 1080]}
+      sizes="(max-width: 849px) 68vw, 32vw"
+      alt="Fachada do Lucília Residencial com hibiscos rosa"
+    />
+    <Image
+      src={patio}
+      widths={[360, 540, 720]}
+      sizes="(max-width: 849px) 44vw, 22vw"
+      alt="Área de descanso no pátio do residencial"
+    />
+    <div class="stamp" aria-hidden="true">
+      <svg viewBox="0 0 150 150" width="100%">
+        <defs>
+          <path id="seal" d="M75 75m-55 0a55 55 0 1 1 110 0a55 55 0 1 1-110 0" />
+        </defs>
+        <text fill="currentColor" font-size="11.5" font-weight="500" letter-spacing="2">
+          <textPath href="#seal" textLength="345">
+            PRAIA DA PINHEIRA • SANTA CATARINA •{' '}
+          </textPath>
+        </text>
+      </svg>
+      <Logo />
+    </div>
+  </div>
+  <div class="intro">
+    <div class="kicker">O residencial</div>
+    <h2>
+      Conforto de casa,
+      <br />a poucos passos do mar
+    </h2>
+    <p>
+      O Lucília Residencial é uma pousada familiar na Enseada da Pinheira, em Palhoça. Os apartamentos ficam em
+      volta de um pátio florido e arejado, longe do barulho e perto de tudo o que você precisa para curtir a praia.
+    </p>
+    <p>
+      Cada unidade é completa e pronta para receber você: é só trazer a mala. Ideal para as férias de verão no
+      litoral catarinense, um fim de semana de descanso ou uma temporada de home office com vista para a rotina da
+      praia.
+    </p>
+    <div class="benefits">
+      <span>
+        <Icon name="air" size={23} />
+        Ar-condicionado
+      </span>
+      <span>
+        <Icon name="wifi" size={23} />
+        Wi-Fi
+      </span>
+      <span>
+        <Icon name="car" size={23} />
+        Garagem coberta
+      </span>
+      <span>
+        <Icon name="kitchen" size={23} />
+        Cozinha equipada
+      </span>
+    </div>
+  </div>
+</section>

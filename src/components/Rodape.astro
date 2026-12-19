@@ -1,0 +1,117 @@
+---
+import Icon from './Icon.astro';
+import { site, whatsappUrl } from '../data/site';
+import Logo from './Logo.astro';
+---
+
+<footer id="fim">
+  <div class="wrap">
+    <div class="foot">
+      <a href="#inicio">
+        <Logo />
+        <span class="sr-only">, voltar ao início</span>
+      </a>
+      <div>
+        <a href={whatsappUrl} target="_blank" rel="noopener">
+          WhatsApp<b>{site.phoneDisplay}</b>
+        </a>
+      </div>
+      <div>
+        <a href={site.instagram} target="_blank" rel="noopener">
+          Instagram<b>{site.instagramHandle}</b>
+        </a>
+      </div>
+      <a class="res" href="#reserva">
+        <Icon name="cal" size={20} /> Escolher datas
+      </a>
+    </div>
+    <div class="credits2">
+      <h2>Créditos das imagens</h2>
+      <div>
+        <span>Fotos aéreas da Pinheira</span>
+        <b>
+          <a href="https://vitrinepinheira.com.br/" target="_blank" rel="noopener">
+            Vitrine da Pinheira <Icon name="up" size={14} />
+          </a>
+        </b>
+        <span>Mapa da região</span>
+        <b>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+            OpenStreetMap · ODbL <Icon name="up" size={14} />
+          </a>
+        </b>
+        <span>Demais fotografias</span>
+        <b>
+          <a href="https://residenciallucilia.com.br/" target="_blank" rel="noopener">
+            Lucília Residencial <Icon name="up" size={14} />
+          </a>
+        </b>
+      </div>
+      <div class="cc">
+        <span>Praias da região · Wikimedia Commons</span>
+        <div>
+          Praia de Cima
+          <b>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Praia_de_Cima,_Pinheira.JPG"
+              target="_blank"
+              rel="noopener"
+            >
+              Victoria Kopp
+            </a>
+          </b>
+          <u>
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br" target="_blank" rel="noopener">
+              CC BY-SA 3.0
+            </a>
+          </u>
+        </div>
+        <div>
+          Ponta do Papagaio
+          <b>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Ponta_do_Papagaio_(21395352284).jpg"
+              target="_blank"
+              rel="noopener"
+            >
+              Otávio Nogueira
+            </a>
+          </b>
+          <u>
+            <a href="https://creativecommons.org/licenses/by/2.0/deed.pt-br" target="_blank" rel="noopener">
+              CC BY 2.0
+            </a>
+          </u>
+        </div>
+        <div>
+          Guarda do Embaú
+          <b>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Guarda_do_Emba%C3%BA_05.jpg"
+              target="_blank"
+              rel="noopener"
+            >
+              Ulisses Job
+            </a>
+          </b>
+          <u>
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br" target="_blank" rel="noopener">
+              CC BY-SA 3.0
+            </a>
+          </u>
+        </div>
+        <small>Fotos recortadas para o formato da galeria.</small>
+      </div>
+    </div>
+
+    <div class="end">
+      <span>© {new Date().getFullYear()} Lucília Residencial. Todos os direitos reservados.</span>
+      <span>
+        Desenvolvido por LC Dev, da{' '}
+        <a href="https://lcdevs.vercel.app/" target="_blank" rel="noopener">
+          JL Devs
+        </a>
+      </span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,175 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import WhatsIcon from './WhatsIcon.astro';
+import Reserva from './Reserva.astro';
+import { whatsappUrl } from '../data/site';
+import patio from '../assets/fotos/patio-hibiscos.jpg';
+
+const links = [
+  ['apartamentos', 'Apartamentos'],
+  ['fotos', 'Fotos'],
+  ['avaliacoes', 'Avaliações'],
+  ['praias', 'Praias'],
+  ['como-chegar', 'Como chegar'],
+];
+---
+
+<header class="hero" id="inicio">
+  <div class="paisagens" aria-hidden="true">
+    <div class="cena mar ativa" data-descricao="Praia da Pinheira">
+      <img
+        src="/images/baia-2240.webp"
+        srcset="/images/baia-1280.webp 1280w, /images/baia-2240.webp 2240w, /images/baia-3200.webp 3200w"
+        sizes="(max-width: 699px) 130vw, 141vw"
+        width="2240"
+        height="1680"
+        fetchpriority="high"
+        alt=""
+      />
+    </div>
+    <div class="cena patio" data-descricao="Pátio do Lucília Residencial">
+      <Image src={patio} alt="" widths={[720, 1080, 1600]} sizes="100vw" fetchpriority="low" />
+    </div>
+    <div class="cena panorama" data-descricao="Vista panorâmica da enseada">
+      <img
+        src="/images/panoramica-2800.webp"
+        srcset="/images/panoramica-2800.webp 2800w, /images/panoramica-4200.webp 4200w"
+        sizes="(max-width:699px) 100vw, 205vw"
+        width="2800"
+        height="690"
+        fetchpriority="low"
+        alt=""
+      />
+    </div>
+  </div>
+  <div class="wrap topo">
+    <a class="home" href="#inicio">
+      <Logo />
+      <span class="sr-only">, início</span>
+    </a>
+    <nav id="navegacao" aria-label="Principal">
+      {links.map(([id, nome]) => (
+        <a href={'#' + id}>{nome}</a>
+      ))}
+    </nav>
+    <a href={whatsappUrl} target="_blank" rel="noopener" class="res" aria-label="Reservar pelo WhatsApp">
+      <WhatsIcon /> Reservar
+    </a>
+    <button
+      type="button"
+      class="menu"
+      aria-controls="navegacao"
+      aria-expanded="false"
+      aria-label="Menu de navegação"
+    >
+      <Icon name="menu" size={27} />
+    </button>
+  </div>
+  <div class="wrap headline">
+    <div class="where">
+      <Icon name="pin" size={17} /> Palhoça, Santa Catarina
+    </div>
+    <h1>
+      Sua pousada a<br />
+      250 metros do mar,
+      <br />
+      <em>na Praia da Pinheira.</em>
+    </h1>
+    <p>
+      Apartamentos por temporada de 1, 2 e 3 quartos na Praia da Pinheira, em Palhoça (SC), na Grande Florianópolis
+      e pertinho da Guarda do Embaú. Hospedagem aberta o ano todo.
+    </p>
+    <a class="link" href="#apartamentos">
+      Ver apartamentos <Icon name="up" size={18} />
+    </a>
+  </div>
+  <div class="wrap lower">
+    <div class="switch" role="group" aria-label="Fotos da pousada e da região">
+      <span aria-live="polite" class="sr-only">
+        Foto 1 de 3, Praia da Pinheira
+      </span>
+      <span class="numero" aria-hidden="true">
+        01
+      </span>
+      <i aria-hidden="true"></i>
+      <span aria-hidden="true">03</span>
+      <button type="button" aria-label="Foto anterior">
+        <Icon name="arrow" size={21} />
+      </button>
+      <button type="button" aria-label="Próxima foto">
+        <Icon name="arrow" size={21} />
+      </button>
+    </div>
+  </div>
+  <Reserva hero />
+</header>
+
+<script>
+  const inicio = document.querySelector<HTMLElement>('#inicio')!;
+  const nav = inicio.querySelector('nav')!;
+  const menu = inicio.querySelector<HTMLButtonElement>('.menu')!;
+  function abrirMenu(aberto: boolean) {
+    nav.classList.toggle('aberto', aberto);
+    menu.setAttribute('aria-expanded', String(aberto));
+  }
+  menu.addEventListener('click', () => {
+    const abrir = !nav.classList.contains('aberto');
+    abrirMenu(abrir);
+    if (abrir) nav.querySelector('a')?.focus({ preventScroll: true });
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target as Node)) abrirMenu(false);
+  });
+  document.addEventListener('focusin', (e) => {
+    if (!nav.contains(e.target as Node) && !menu.contains(e.target as Node)) abrirMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('aberto')) {
+      abrirMenu(false);
+      menu.focus();
+    }
+  });
+  const fotos = [...inicio.querySelectorAll<HTMLElement>('.cena')];
+  const troca = inicio.querySelector<HTMLElement>('.switch')!;
+  const [anterior, proxima] = troca.querySelectorAll('button');
+  let atual = 0;
+  function mostrar(passo: number) {
+    fotos[atual].classList.remove('ativa');
+    atual = (atual + passo + fotos.length) % fotos.length;
+    fotos[atual].classList.add('ativa');
+    troca.querySelector('.numero')!.textContent = String(atual + 1).padStart(2, '0');
+    troca.querySelector('.sr-only')!.textContent =
+      'Foto ' + (atual + 1) + ' de ' + fotos.length + ', ' + fotos[atual].dataset.descricao;
+    troca.style.setProperty('--foto', String(atual));
+  }
+  anterior.addEventListener('click', () => mostrar(-1));
+  proxima.addEventListener('click', () => mostrar(1));
+  troca.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') mostrar(-1);
+    if (e.key === 'ArrowRight') mostrar(1);
+  });
+  let toque: Touch | undefined;
+  inicio.addEventListener(
+    'touchstart',
+    (e) => {
+      toque =
+        e.touches.length === 1 && !(e.target as Element).closest('.topo,button,dialog,a,.bottom')
+          ? e.touches[0]
+          : undefined;
+    },
+    { passive: true },
+  );
+  inicio.addEventListener(
+    'touchend',
+    (e) => {
+      if (!toque) return;
+      const x = e.changedTouches[0].clientX - toque.clientX;
+      const y = e.changedTouches[0].clientY - toque.clientY;
+      if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y) * 2) mostrar(x < 0 ? 1 : -1);
+      toque = undefined;
+    },
+    { passive: true },
+  );
+</script>
