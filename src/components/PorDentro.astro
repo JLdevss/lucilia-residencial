@@ -152,6 +152,7 @@ const galeria = await Promise.all(
             aria-controls="galeria"
             data-filtro={filtro}
           >
+            <span class="selecao" aria-hidden="true"></span>
             {filtro}
           </button>
         ))}
@@ -207,6 +208,7 @@ const galeria = await Promise.all(
 </dialog>
 
 <script>
+  import { animar } from '../scripts/animar';
   const galeria = document.querySelector<HTMLElement>('#galeria')!;
   const fotos = Array.from(galeria.querySelectorAll<HTMLAnchorElement>('a'));
   const filtros = document.querySelector<HTMLElement>('.photos .segments')!;
@@ -221,21 +223,41 @@ const galeria = await Promise.all(
   let atual = 0;
 
   function filtrar(grupo: string) {
+    if (galeria.dataset.grupo === grupo) return;
+    const anterior = filtros.querySelector<HTMLButtonElement>('[aria-pressed="true"]')!;
+    const selecionado = [...botoes].find((b) => b.dataset.filtro === grupo)!;
     galeria.dataset.grupo = grupo;
     botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === grupo)));
     fotos.forEach((f) => (f.hidden = grupo !== 'Todas' && f.dataset.categoria !== grupo));
     visiveis = fotos.filter((f) => !f.hidden);
+    if (galeria.getBoundingClientRect().top < innerHeight) {
+      const de = anterior.offsetLeft + anterior.offsetWidth / 2;
+      const ate = selecionado.offsetLeft + selecionado.offsetWidth / 2;
+      const escala = anterior.offsetWidth / selecionado.offsetWidth;
+      animar(selecionado.querySelector('.selecao')!, `translateX(${de - ate}px) scaleX(${escala})`, 250);
+      visiveis.forEach((foto, i) => {
+        foto.classList.remove('revelar');
+        animar(foto, 'translateY(14px) scale(.97)', 300, (i % 3) * 50);
+      });
+    }
   }
   filtros.hidden = false;
   botoes.forEach((b) => b.addEventListener('click', () => filtrar(b.dataset.filtro!)));
   document.querySelector('[data-interior]')!.addEventListener('click', () => filtrar('Apartamentos'));
 
   function mostrarFoto(indice: number) {
+    const sentido = Math.sign(indice - atual);
     atual = (indice + visiveis.length) % visiveis.length;
     const foto = visiveis[atual];
+    imagem.onload = () => {
+      if (visor.open && !imagem.hidden) {
+        animar(imagem, 'translateX(' + sentido * 32 + 'px) scale(.97)', 300);
+      }
+    };
     imagem.src = foto.href;
     imagem.alt = foto.querySelector('img')!.alt;
     legenda.textContent = `${atual + 1} de ${visiveis.length} · ${imagem.alt}`;
+    if (visor.open) animar(legenda, 'translateY(8px)');
   }
 
   function abrir(link: HTMLAnchorElement, tipo: 'foto' | 'video') {
@@ -269,6 +291,7 @@ const galeria = await Promise.all(
     if (e.target === visor) visor.close();
   });
   visor.addEventListener('close', () => {
+    imagem.onload = null;
     if (!video.hidden) {
       video.pause();
       video.removeAttribute('src');

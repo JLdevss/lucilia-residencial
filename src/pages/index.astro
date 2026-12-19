@@ -10,6 +10,7 @@ import Localizacao from '../components/Localizacao.astro';
 import Reserva from '../components/Reserva.astro';
 import Rodape from '../components/Rodape.astro';
 import '../styles/movimento.css';
+import '../styles/interacoes.css';
 ---
 
 <Base>
@@ -27,26 +28,70 @@ import '../styles/movimento.css';
 </Base>
 
 <script>
-  // Só anima conteúdo que chega pela borda inferior. Saltos pelo menu e
-  // restauração de rolagem mantêm a leitura imediata.
-  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const movimento = matchMedia('(prefers-reduced-motion: no-preference)');
+  if ('IntersectionObserver' in window) {
+    const grupos = [
+      '.about .pair',
+      '.intro',
+      '.benefits > span',
+      'main .top',
+      '.trio article',
+      '.pricing',
+      '.mosaic a',
+      '.quote',
+      '.rFoot',
+      '.spot',
+      '.wideSea .wrap',
+      '.stops > div',
+      '.reach',
+      '.frame',
+      '.helpCols > div:first-child',
+      '.question',
+      '.r-cal',
+      '.r-options',
+      '.foot',
+      '.credits2',
+    ].join(', ');
+
     const entrada = new IntersectionObserver(
       (registros) => {
         for (const { target, isIntersecting, boundingClientRect } of registros) {
           if (!isIntersecting) continue;
           entrada.unobserve(target);
-          if (boundingClientRect.top < innerHeight * 0.65 || target.matches(':focus-within')) continue;
+          // Não esconde conteúdo já em leitura, inclusive ao restaurar a página.
+          if (!movimento.matches || boundingClientRect.top < innerHeight * 0.55 || target.matches(':focus-within'))
+            continue;
           target.classList.add('revelar');
-          target.addEventListener('animationend', () => target.classList.remove('revelar'), { once: true });
         }
       },
       { rootMargin: '0px 0px 16px' },
     );
 
-    document
-      .querySelectorAll(
-        '.about .pair, .intro, main .top, .trio article, .mosaic a, .quote, .spot, .wideSea .wrap, .stops > div, .reach, .frame, .helpCols > div',
+    document.querySelectorAll(grupos).forEach((elemento) => entrada.observe(elemento));
+    function limpar(evento: AnimationEvent) {
+      if (evento.target instanceof Element && !evento.pseudoElement) evento.target.classList.remove('revelar');
+    }
+    document.addEventListener('animationend', limpar);
+    document.addEventListener('animationcancel', limpar);
+
+    // O navegador mantém a âncora, o foco e o histórico. Só repetimos a
+    // entrada do destino se o visitante pedir para voltar lá por um link.
+    document.addEventListener('click', (evento) => {
+      if (
+        !movimento.matches ||
+        evento.defaultPrevented ||
+        evento.button !== 0 ||
+        evento.ctrlKey ||
+        evento.metaKey ||
+        evento.altKey ||
+        evento.shiftKey
       )
-      .forEach((elemento) => entrada.observe(elemento));
+        return;
+      const link = evento.target instanceof Element && evento.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || link.target || link.hasAttribute('download')) return;
+      const destino = document.getElementById(link.hash.slice(1));
+      if (!destino || destino.getBoundingClientRect().top < innerHeight) return;
+      destino.querySelectorAll(grupos).forEach((item) => entrada.observe(item));
+    });
   }
 </script>

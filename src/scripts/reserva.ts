@@ -1,3 +1,5 @@
+import { animar } from './animar';
+
 const form = document.querySelector<HTMLFormElement>('#agenda')!;
 const bar = document.querySelector<HTMLElement>('.r-bar');
 const dialog = document.querySelector<HTMLDialogElement>('#reserva-painel')!;
@@ -167,9 +169,14 @@ function calendar(root: HTMLElement, state: Dates) {
     const target = first + (new Date(state.cursor).getUTCDate() - 1) * day;
     return Math.min(target, monthStart(first, 1) - day);
   }
-  root.querySelectorAll<HTMLButtonElement>('[data-nav]').forEach(btn => btn.addEventListener('click', () => {
-    state.cursor = move(Number(btn.dataset.nav));
+  root.querySelectorAll<HTMLButtonElement>('[data-nav]').forEach(btn => btn.addEventListener('click', event => {
+    const sentido = Number(btn.dataset.nav);
+    state.cursor = move(sentido);
     draw();
+    if (event.detail) {
+      animar(monthName, 'translateX(' + sentido * 12 + 'px)');
+      animar(grid, 'translateX(' + sentido * 18 + 'px)', 250);
+    }
   }));
   grid.addEventListener('keydown', event => {
     const step: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
@@ -195,13 +202,15 @@ function calendar(root: HTMLElement, state: Dates) {
     state.cursor = t;
     error.textContent = '';
     draw(true);
+    if (event.detail) animar(grid.querySelector('[tabindex="0"] span')!, 'scale(.90)');
   });
   root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', event => {
       const input = button.parentElement!.querySelector('input')!;
       input.value = String(Math.max(+input.min, Math.min(+input.max, +input.value + Number(button.dataset.step))));
       refreshCounters(root);
       summary(root, state);
+      if (event.detail) animar(input, 'translateY(' + Number(button.dataset.step) * 6 + 'px)', 160);
     });
   });
   refreshCounters(root);
@@ -228,7 +237,10 @@ function expandGuests(open: boolean) {
 }
 guests.addEventListener('click', () => {
   expandGuests(guestPanel.hidden);
-  if (!guestPanel.hidden) apply.scrollIntoView({ block: 'nearest' });
+  if (!guestPanel.hidden) {
+    animar(guestPanel, 'translateY(-8px)');
+    apply.scrollIntoView({ block: 'nearest' });
+  }
 });
 function openDialog(mode: string) {
   const party = mode === 'pessoas';

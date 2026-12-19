@@ -1,0 +1,418 @@
+/* As âncoras continuam nativas, inclusive para voltar, avançar e compartilhar. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .topo nav a {
+    position: relative;
+  }
+
+  @media (min-width: 1001px) {
+    .topo nav a::after {
+      content: '';
+      position: absolute;
+      height: 1px;
+      inset: auto 0 5px;
+      background: #f9dfb4;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 250ms var(--ease-out);
+    }
+    .topo nav a:focus-visible::after,
+    .topo nav a:active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .topo nav a:hover {
+        text-decoration: none;
+      }
+      .topo nav a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+  }
+
+  /* O menu se desdobra a partir do ícone, sem deslocar a capa. */
+  @media (max-width: 1000px) {
+    .topo {
+      z-index: 2;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+      background: #042a32a3;
+      backdrop-filter: blur(3px);
+      transition: opacity 200ms ease;
+    }
+    .hero:has(nav.aberto)::after {
+      pointer-events: auto;
+      opacity: 1;
+    }
+    .topo .menu path {
+      transform-origin: 12px 12px;
+      transition: transform 200ms var(--ease-out);
+    }
+    .menu[aria-expanded='true'] path:first-child {
+      transform: rotate(45deg) translateY(4px);
+    }
+    .menu[aria-expanded='true'] path:last-child {
+      transform: rotate(-45deg) translateY(-4px);
+    }
+    .topo nav {
+      display: grid;
+      gap: 0;
+      visibility: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+      transform-origin: calc(100% - 16px) top;
+      transition:
+        transform 200ms var(--ease-out),
+        opacity 160ms ease,
+        visibility 0s 200ms;
+    }
+    .topo nav.aberto {
+      visibility: visible;
+      pointer-events: auto;
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s;
+    }
+    .topo nav a {
+      opacity: 0;
+      transform: translateX(8px);
+    }
+    .topo nav.aberto a {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 200ms ease,
+        transform 250ms var(--ease-out);
+    }
+    .topo nav.aberto a:nth-child(2) {
+      transition-delay: 30ms;
+    }
+    .topo nav.aberto a:nth-child(3) {
+      transition-delay: 60ms;
+    }
+    .topo nav.aberto a:nth-child(4) {
+      transition-delay: 90ms;
+    }
+    .topo nav.aberto a:nth-child(5) {
+      transition-delay: 120ms;
+    }
+    .topo nav.aberto a:focus-visible {
+      transition: none;
+    }
+  }
+
+  /* Planos da paisagem e selo acompanham o gesto, sem escutar cada scroll. */
+  @supports (animation-timeline: view()) {
+    .hero {
+      view-timeline-name: --capa;
+    }
+    .hero .cena {
+      animation-name: afastar-capa;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-timeline: --capa;
+      animation-range: exit 0% exit 100%;
+      animation-fill-mode: both;
+    }
+    .hero .cena.mar {
+      animation-name: aproximar, afastar-capa;
+      animation-duration: 2.4s, auto;
+      animation-timing-function: var(--ease-out), linear;
+      animation-timeline: auto, --capa;
+      animation-range: normal, exit 0% exit 100%;
+      animation-fill-mode: none, both;
+    }
+    .wideSea {
+      isolation: isolate;
+      position: relative;
+      overflow: clip;
+      view-timeline-name: --panorama;
+    }
+    .wideSea::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: inherit;
+      animation-name: deslizar-mar;
+      animation-timeline: --panorama;
+    }
+    .stamp {
+      overflow: clip;
+    }
+    .stamp > svg {
+      animation-name: girar-selo;
+      animation-timeline: view();
+    }
+    .stamp > svg,
+    .wideSea::before {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-range: cover;
+    }
+  }
+
+  /* Ritmo específico dos detalhes dentro de cada seção. */
+  .revelar .kicker::before {
+    transform-origin: left;
+    animation: horizonte 600ms var(--ease-out) 120ms backwards;
+  }
+  .revelar .five svg {
+    animation: estrela 300ms var(--ease-out) backwards;
+  }
+  .revelar .five svg:nth-child(2),
+  .question.revelar:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .revelar .five svg:nth-child(3),
+  .question.revelar:nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .revelar .five svg:nth-child(4),
+  .question.revelar:nth-child(4) {
+    animation-delay: 150ms;
+  }
+  .revelar .five svg:nth-child(5),
+  .question.revelar:nth-child(5) {
+    animation-delay: 200ms;
+  }
+  .benefits .revelar:nth-child(even),
+  .r-options.revelar {
+    animation-delay: 80ms;
+  }
+  .trio article.revelar .ap-video span,
+  .pair.revelar img + img {
+    animation: aparecer 450ms 120ms var(--ease-out) backwards;
+  }
+  .cena {
+    scale: 1.035;
+    transition:
+      opacity 650ms ease,
+      scale 1.2s var(--ease-out);
+  }
+  .cena.ativa {
+    scale: 1;
+  }
+
+  /* Visor, filtros e painel de reserva. */
+  .visor[open],
+  .visor[open]::backdrop,
+  #reserva-painel[open]::backdrop {
+    transition: opacity 200ms ease;
+  }
+  .visor[open] figure {
+    transition: transform 300ms var(--ease-out);
+  }
+  @starting-style {
+    .visor[open],
+    .visor[open]::backdrop,
+    #reserva-painel[open]::backdrop {
+      opacity: 0;
+    }
+    .visor[open] figure {
+      transform: scale(0.94) translateY(10px);
+    }
+  }
+  @supports (transition-behavior: allow-discrete) {
+    .visor:not([open])::backdrop,
+    #reserva-painel:not([open])::backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 200ms ease,
+        display 200ms allow-discrete,
+        overlay 200ms allow-discrete;
+    }
+    #reserva-painel:not([open]) {
+      transform: translateX(14%);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 200ms ease,
+        transform 250ms var(--ease-drawer),
+        display 250ms allow-discrete,
+        overlay 250ms allow-discrete;
+    }
+    @media (max-width: 600px) {
+      #reserva-painel:not([open]) {
+        transform: translateY(14%);
+      }
+    }
+  }
+  .photos .segments button,
+  .r-type span,
+  .r-days span,
+  .r-counter button,
+  .r-month button,
+  .r-apply,
+  .r-submit,
+  .visor button,
+  .r-close,
+  .r-input :is(input, textarea),
+  .r-down {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease,
+      transform 200ms var(--ease-out);
+  }
+  .r-input :is(input, textarea):focus {
+    border-color: var(--ink);
+  }
+  :is(
+    .r-price,
+    .res,
+    .cta,
+    .link,
+    .r-submit,
+    .r-apply,
+    .switch button,
+    .visor button,
+    .r-counter button,
+    .r-month button,
+    .r-days button span,
+    .r-close
+  ) {
+    transition-property: scale, background-color, color;
+    transition-duration: 160ms, 200ms, 200ms;
+  }
+  :is(
+      .r-price,
+      .res,
+      .cta,
+      .link,
+      .r-submit,
+      .r-apply,
+      .switch button,
+      .visor button,
+      .r-counter button,
+      .r-month button,
+      .r-close
+    ):active:not(:disabled),
+  .r-days button:active:not(:disabled) span,
+  .r-type label:active span {
+    scale: 0.96;
+  }
+  .r-etch {
+    transform-origin: bottom center;
+  }
+  #reserva-painel[open] .r-etch {
+    animation: revelar-foto 600ms var(--ease-drawer) 150ms backwards;
+  }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .r-preview {
+      interpolate-size: allow-keywords;
+    }
+    .r-preview::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 200ms var(--ease-out),
+        opacity 200ms ease,
+        content-visibility 200ms allow-discrete;
+    }
+    .r-preview[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ap-video span,
+    .photos .expand,
+    .frame img,
+    .spot img,
+    .benefits svg,
+    .stops svg,
+    .r-submit svg:last-child,
+    .cta svg:last-child,
+    .visor button svg,
+    .r-close svg,
+    .switch button svg {
+      transition:
+        transform 300ms var(--ease-out),
+        background-color 200ms ease,
+        color 200ms ease;
+    }
+    .ap-video:hover span,
+    .mosaic a:hover .expand {
+      transform: scale(1.1);
+      color: var(--ink);
+      background-color: var(--white);
+    }
+    .frame:hover img {
+      transform: scale(1.04);
+    }
+    .spot {
+      overflow: clip;
+    }
+    .spot:hover img {
+      transform: scale(1.025);
+    }
+    .benefits span:hover svg,
+    .stops > div:hover svg {
+      transform: translateY(-4px) rotate(-6deg);
+    }
+    .cta:hover svg:last-child,
+    .r-submit:hover svg:last-child {
+      transform: translate(3px, -3px);
+    }
+    .switch button:hover svg {
+      transform: translateX(3px);
+    }
+    .visor-ant:hover svg {
+      transform: translateX(-3px);
+    }
+    .visor-prox:hover svg {
+      transform: translateX(3px);
+    }
+    .visor-fechar:hover svg,
+    .r-close:hover svg {
+      transform: rotate(90deg);
+    }
+  }
+}
+
+@keyframes afastar-capa {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 12%;
+  }
+}
+@keyframes deslizar-mar {
+  from {
+    transform: translateY(-6%) scale(1.14);
+  }
+  to {
+    transform: translateY(6%) scale(1.14);
+  }
+}
+@keyframes girar-selo {
+  from {
+    transform: rotate(-27deg);
+  }
+  to {
+    transform: rotate(27deg);
+  }
+}
+@keyframes estrela {
+  from {
+    transform: translateY(6px) scale(0.9) rotate(-16deg);
+    opacity: 0;
+  }
+}

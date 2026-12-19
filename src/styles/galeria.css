@@ -122,14 +122,17 @@
   flex: none;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 5px;
   font-weight: 500;
   font-size: 15px;
 }
 .photos .segments button {
+  position: relative;
+  isolation: isolate;
   background: none;
   border: none;
-  padding: 12px 0;
+  padding: 12px 16px;
+  white-space: nowrap;
   border-radius: 28px;
   font: inherit;
   color: inherit;
@@ -137,8 +140,13 @@
 }
 .photos .segments button[aria-pressed='true'] {
   color: var(--white);
+}
+.photos .segments button[aria-pressed='true'] .selecao {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
   background: var(--ink);
-  padding-inline: 25px;
 }
 .photos .segments button[aria-pressed='false']:hover {
   text-decoration: underline;
@@ -197,7 +205,7 @@
   background: #123c3960;
   backdrop-filter: blur(6px);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .ap-video img,
   .mosaic img {
     transition: transform 0.45s ease;
@@ -367,16 +375,13 @@ html:has(.visor[open]) {
     font-size: 16px;
   }
   .photos .segments {
-    gap: 10px;
+    gap: 4px;
     font-size: 14px;
     width: 100%;
     max-width: 410px;
   }
   .photos .segments button {
-    padding-block: 10px;
-  }
-  .photos .segments button[aria-pressed='true'] {
-    padding-inline: clamp(7px, 5vw, 21px);
+    padding: 10px clamp(8px, 2.6vw, 16px);
   }
   .mosaic[data-grupo] {
     grid-template-columns: 1fr 1fr;
@@ -427,8 +432,8 @@ html:has(.visor[open]) {
     gap: 5px;
     font-size: 13px;
   }
-  .photos .segments button[aria-pressed='true'] {
-    padding-inline: 10px;
+  .photos .segments button {
+    padding-inline: clamp(4px, calc(10vw - 28px), 9px);
   }
 }
 @media (max-height: 480px) {
