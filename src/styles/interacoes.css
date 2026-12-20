@@ -185,6 +185,9 @@
   .question.revelar:nth-child(5) {
     animation-delay: 200ms;
   }
+  .question.revelar:nth-child(6) {
+    animation-delay: 250ms;
+  }
   .benefits .revelar:nth-child(even),
   .r-options.revelar {
     animation-delay: 80ms;
